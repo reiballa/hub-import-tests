@@ -25,13 +25,18 @@ hands the application to underwriting or asks a person to review it.
    - **Classify document** decides which of the five document types it is.
    - When the model is unsure (`LOW` confidence or `UNCLASSIFIED`), **Confirm document type** asks a
      person to pick the type. They see a preview of the document and the model's reasoning.
-   - **Document type?** sends the file to the matching **Extract …** task, which reads its fields.
+   - **Extract document data** sends the file to the matching **Extract …** task, which reads its
+     fields.
+   - A failed IDP call doesn't stop the process. A failed classification goes to
+     **Confirm document type**; a failed extraction continues without data, and the checks report
+     the fields that couldn't be read.
 3. **Check documents complete** (DMN) lists the required document types that are missing.
    **Request missing documents** asks for them, and the new files go through step 2. Documents from
    earlier rounds are kept.
 4. **Compare documents** (a FEEL script) checks the documents against each other. For example, it
    checks that the names match the ID, the ID hasn't expired, net pay matches the salary deposit on
-   the bank statement, and the valuation is for the right property.
+   the bank statement, and the valuation is for the right property. When a type was uploaded more
+   than once, the newest document counts.
 5. **Find application issues** (DMN) turns failed checks into a list of issues.
 6. With no issues, the application goes to **Hand over to underwriting**, a placeholder for your own
    loan system. With issues, **Review application** shows them to a reviewer, who approves, asks for
@@ -74,12 +79,13 @@ These checks prepare an application for underwriting. They are not a credit deci
 
 ### What's in the project
 
-[`mortgage-application-idp.zip`](mortgage-application-idp/mortgage-application-idp.zip) holds
-everything Hub imports:
+The folder holds the files individually, and
+[`mortgage-application-idp.zip`](mortgage-application-idp/mortgage-application-idp.zip) bundles the
+ones Hub imports:
 
 | File | Purpose |
 |---|---|
-| `Mortgage application diagram.bpmn` | The process |
+| `MortgageApplicationDocumentCheckProcess.bpmn` | The process |
 | `Classify mortgage documents.json` | IDP classification template |
 | `Extract identity document.json`, `Extract pay stub.json`, `Extract bank statement.json`, `Extract employment letter.json`, `Extract property valuation.json` | IDP unstructured extraction templates |
 | `check-documents-complete.dmn` | Which required documents are missing |
@@ -89,6 +95,16 @@ everything Hub imports:
 | `request-missing-documents.form` | Upload of missing documents |
 | `review-application.form` | Reviewer decision when checks find issues |
 | `README.md` | Setup and run instructions for the Blueprint |
+
+The folder also has:
+
+| File | Purpose |
+|---|---|
+| `test/` | Camunda Process Test suite: 8 cases, the IDP tasks mocked, no LLM or cluster needed (`cd test && mvn test`) |
+| `variables.schema.json` | The process variables, described in the `camunda-8-tutorials` schema format |
+| `camunda-example.json` | Runnable-example manifest, in the `camunda-8-tutorials` format |
+| `docs/` | Diagram image used by the manifest |
+| `sample-documents/` | Synthetic sample PDFs with expected values |
 
 All six IDP tasks use the **Camunda-provided LLM** through the OpenAI-compatible provider, and the
 **multimodal** extractor: the model reads each document itself, so no OCR service is needed.
@@ -127,7 +143,8 @@ This is a draft for evaluation. Still open:
   connector sends the PDF to the model as a link, which the endpoint may not accept. If
   **Classify document** fails with a file error, switch the six tasks' text extraction provider to
   `pdfBox`. The sample PDFs have a text layer, so they work with it.
-- **No error handling** on the IDP tasks yet. A failed call becomes an incident in Operate.
+- **No Test Studio test file** yet. Test Studio can't mock the IDP connectors, and a live run needs
+  the sample PDFs uploaded, so the headless `mvn test` suite covers the paths for now.
 - **Not on the Marketplace** yet.
 
 ## Import deep link
