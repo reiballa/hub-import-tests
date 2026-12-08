@@ -1,5 +1,5 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_Mortgage" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="d803e57" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_Mortgage" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="29a06ec" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:process id="MortgageApplicationDocumentCheckProcess" name="Mortgage application document check" isExecutable="true">
     <bpmn:startEvent id="StartEvent_ApplicationReceived" name="Mortgage application received">
       <bpmn:extensionElements>
@@ -34,14 +34,14 @@
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="io.camunda:idp-classification-connector-template:1" retries="3" />
           <zeebe:ioMapping>
-            <zeebe:input source="={&#10;  &quot;modelId&quot;: &quot;anthropic/claude-haiku-4.5&quot;,&#10;  &quot;maxTokens&quot;: 512&#10;}" target="input.converseData" />
-            <zeebe:input source="=[&#10;  {&#10;    &quot;name&quot;: &quot;ID Document&quot;,&#10;    &quot;classificationInstructions&quot;: &quot;Identify government-issued identification cards including driver's licenses, state IDs, national ID cards, containing photo, full name, date of birth, ID number, issue and expiration dates, address, and security features. Look for \&quot;Driver License\&quot;, \&quot;Identification Card\&quot;, \&quot;ID Number\&quot;, \&quot;Date of Birth\&quot;, \&quot;Expires\&quot;, government seals.&quot;,&#10;    &quot;description&quot;: &quot;Identification cards and driver's licenses&quot;,&#10;    &quot;outputValue&quot;: &quot;ID&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;Payslip/Pay Stub&quot;,&#10;    &quot;classificationInstructions&quot;: &quot;Identify documents showing employee compensation details, including employer and employee information, pay period, gross pay, deductions (taxes, insurance, retirement), net pay, and year-to-date totals. Look for words like \&quot;Payslip\&quot;, \&quot;Pay Stub\&quot;, \&quot;Earnings Statement\&quot;, \&quot;Gross Pay\&quot;, \&quot;Net Pay\&quot;, \&quot;Deductions\&quot;.&quot;,&#10;    &quot;description&quot;: &quot;Salary slips and wage statements&quot;,&#10;    &quot;outputValue&quot;: &quot;PAY_STUB&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;Bank Statement&quot;,&#10;    &quot;classificationInstructions&quot;: &quot;Identify documents from financial institutions showing account activity, including account holder information, account number, statement period, list of transactions with dates and amounts, beginning and ending balances. Look for bank logos, words like \&quot;Statement\&quot;, \&quot;Account Summary\&quot;, \&quot;Balance\&quot;, and transaction histories.&quot;,&#10;    &quot;description&quot;: &quot;Financial statements and account summaries&quot;,&#10;    &quot;outputValue&quot;: &quot;BANK_STATEMENT&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;Employment letter&quot;,&#10;    &quot;classificationInstructions&quot;: &quot;A letter on company letterhead that confirms someone's employment, usually addressed to whom it may concern or to a lender. States job title, start date, contract type or salary. It is prose, not a table of pay items.&quot;,&#10;    &quot;description&quot;: &quot;Confirms the job is real and stable&quot;,&#10;    &quot;outputValue&quot;: &quot;EMPLOYMENT_LETTER&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;Property valuation&quot;,&#10;    &quot;classificationInstructions&quot;: &quot;A valuation or appraisal report for a property, written by a valuer or surveyor. States the property address, the valuation date and a market value.&quot;,&#10;    &quot;description&quot;: &quot;Values the property that secures the loan&quot;,&#10;    &quot;outputValue&quot;: &quot;PROPERTY_VALUATION&quot;&#10;  }&#10;]" target="input.documentTypes" />
+            <zeebe:input source="={&#10;  &#34;modelId&#34;: &#34;anthropic/claude-haiku-4.5&#34;,&#10;  &#34;maxTokens&#34;: 512&#10;}" target="input.converseData" />
+            <zeebe:input source="=[&#10;  {&#10;    &#34;name&#34;: &#34;ID Document&#34;,&#10;    &#34;classificationInstructions&#34;: &#34;Identify government-issued identification cards including driver&#39;s licenses, state IDs, national ID cards, containing photo, full name, date of birth, ID number, issue and expiration dates, address, and security features. Look for \&#34;Driver License\&#34;, \&#34;Identification Card\&#34;, \&#34;ID Number\&#34;, \&#34;Date of Birth\&#34;, \&#34;Expires\&#34;, government seals.&#34;,&#10;    &#34;description&#34;: &#34;Identification cards and driver&#39;s licenses&#34;,&#10;    &#34;outputValue&#34;: &#34;ID&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;Payslip/Pay Stub&#34;,&#10;    &#34;classificationInstructions&#34;: &#34;Identify documents showing employee compensation details, including employer and employee information, pay period, gross pay, deductions (taxes, insurance, retirement), net pay, and year-to-date totals. Look for words like \&#34;Payslip\&#34;, \&#34;Pay Stub\&#34;, \&#34;Earnings Statement\&#34;, \&#34;Gross Pay\&#34;, \&#34;Net Pay\&#34;, \&#34;Deductions\&#34;.&#34;,&#10;    &#34;description&#34;: &#34;Salary slips and wage statements&#34;,&#10;    &#34;outputValue&#34;: &#34;PAY_STUB&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;Bank Statement&#34;,&#10;    &#34;classificationInstructions&#34;: &#34;Identify documents from financial institutions showing account activity, including account holder information, account number, statement period, list of transactions with dates and amounts, beginning and ending balances. Look for bank logos, words like \&#34;Statement\&#34;, \&#34;Account Summary\&#34;, \&#34;Balance\&#34;, and transaction histories.&#34;,&#10;    &#34;description&#34;: &#34;Financial statements and account summaries&#34;,&#10;    &#34;outputValue&#34;: &#34;BANK_STATEMENT&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;Employment letter&#34;,&#10;    &#34;classificationInstructions&#34;: &#34;A letter on company letterhead that confirms someone&#39;s employment, usually addressed to whom it may concern or to a lender. States job title, start date, contract type or salary. It is prose, not a table of pay items.&#34;,&#10;    &#34;description&#34;: &#34;Confirms the job is real and stable&#34;,&#10;    &#34;outputValue&#34;: &#34;EMPLOYMENT_LETTER&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;Property valuation&#34;,&#10;    &#34;classificationInstructions&#34;: &#34;A valuation or appraisal report for a property, written by a valuer or surveyor. States the property address, the valuation date and a market value.&#34;,&#10;    &#34;description&#34;: &#34;Values the property that secures the loan&#34;,&#10;    &#34;outputValue&#34;: &#34;PROPERTY_VALUATION&#34;&#10;  }&#10;]" target="input.documentTypes" />
             <zeebe:input source="UNCLASSIFIED" target="input.fallbackOutputValue" />
             <zeebe:input source="=document" target="input.document" />
             <zeebe:input source="multimodal" target="extractor.type" />
             <zeebe:input source="openAi" target="ai.type" />
             <zeebe:input source="=camunda.secrets.CAMUNDA_PROVIDED_LLM_API_ENDPOINT" target="ai.openAiEndpoint" />
-            <zeebe:input source="={&quot;Authorization&quot;: &quot;Bearer &quot; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
+            <zeebe:input source="={&#34;Authorization&#34;: &#34;Bearer &#34; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
             <zeebe:output source="=classification" target="classification" />
             <zeebe:output source="=classification.extractedValue" target="documentType" />
           </zeebe:ioMapping>
@@ -50,7 +50,7 @@
             <zeebe:header key="elementTemplateId" value="io.camunda.connector.IdpClassificationOutBoundTemplate.v1" />
             <zeebe:header key="resultVariable" value="classification" />
             <zeebe:header key="resultExpression" />
-            <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&quot;IDP_FAILED&quot;, error.message)" />
+            <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&#34;IDP_FAILED&#34;, error.message)" />
             <zeebe:header key="retryBackoff" value="PT30S" />
             <zeebe:header key="jobTimeout" />
           </zeebe:taskHeaders>
@@ -114,20 +114,20 @@
           <bpmn:extensionElements>
             <zeebe:taskDefinition type="io.camunda:idp-unstructured-connector-template:1" retries="3" />
             <zeebe:ioMapping>
-              <zeebe:input source="=[&#10;  {&#10;    &quot;name&quot;: &quot;fullName&quot;,&#10;    &quot;prompt&quot;: &quot;The holder's name in upper case, given name then family name, without titles or middle names. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;dateOfBirth&quot;,&#10;    &quot;prompt&quot;: &quot;The holder's date of birth as YYYY-MM-DD. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;idDocumentKind&quot;,&#10;    &quot;prompt&quot;: &quot;One of PASSPORT, NATIONAL_ID, DRIVING_LICENCE. null if unclear.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;documentNumber&quot;,&#10;    &quot;prompt&quot;: &quot;The document number exactly as printed. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;issuingCountry&quot;,&#10;    &quot;prompt&quot;: &quot;The issuing country as an ISO 3166-1 alpha-2 code. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;expiryDate&quot;,&#10;    &quot;prompt&quot;: &quot;The expiry date as YYYY-MM-DD. null if not present.&quot;&#10;  }&#10;]" target="input.taxonomyItems" />
-              <zeebe:input source="={&#10;  &quot;modelId&quot;: &quot;anthropic/claude-haiku-4.5&quot;,&#10;  &quot;temperature&quot;: 0&#10;}" target="input.converseData" />
+              <zeebe:input source="=[&#10;  {&#10;    &#34;name&#34;: &#34;fullName&#34;,&#10;    &#34;prompt&#34;: &#34;The holder&#39;s name in upper case, given name then family name, without titles or middle names. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;dateOfBirth&#34;,&#10;    &#34;prompt&#34;: &#34;The holder&#39;s date of birth as YYYY-MM-DD. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;idDocumentKind&#34;,&#10;    &#34;prompt&#34;: &#34;One of PASSPORT, NATIONAL_ID, DRIVING_LICENCE. null if unclear.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;documentNumber&#34;,&#10;    &#34;prompt&#34;: &#34;The document number exactly as printed. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;issuingCountry&#34;,&#10;    &#34;prompt&#34;: &#34;The issuing country as an ISO 3166-1 alpha-2 code. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;expiryDate&#34;,&#10;    &#34;prompt&#34;: &#34;The expiry date as YYYY-MM-DD. null if not present.&#34;&#10;  }&#10;]" target="input.taxonomyItems" />
+              <zeebe:input source="={&#10;  &#34;modelId&#34;: &#34;anthropic/claude-haiku-4.5&#34;,&#10;  &#34;temperature&#34;: 0&#10;}" target="input.converseData" />
               <zeebe:input source="=document" target="input.document" />
               <zeebe:input source="multimodal" target="extractor.type" />
               <zeebe:input source="openAi" target="ai.type" />
               <zeebe:input source="=camunda.secrets.CAMUNDA_PROVIDED_LLM_API_ENDPOINT" target="ai.openAiEndpoint" />
-              <zeebe:input source="={&quot;Authorization&quot;: &quot;Bearer &quot; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
+              <zeebe:input source="={&#34;Authorization&#34;: &#34;Bearer &#34; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
             </zeebe:ioMapping>
             <zeebe:taskHeaders>
               <zeebe:header key="elementTemplateVersion" value="3" />
               <zeebe:header key="elementTemplateId" value="io.camunda.connector.IdpUnstructuredExtractionOutBoundTemplate.v1" />
               <zeebe:header key="resultVariable" value="extraction" />
               <zeebe:header key="resultExpression" />
-              <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&quot;IDP_FAILED&quot;, error.message)" />
+              <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&#34;IDP_FAILED&#34;, error.message)" />
               <zeebe:header key="retryBackoff" value="PT30S" />
               <zeebe:header key="jobTimeout" />
             </zeebe:taskHeaders>
@@ -139,20 +139,20 @@
           <bpmn:extensionElements>
             <zeebe:taskDefinition type="io.camunda:idp-unstructured-connector-template:1" retries="3" />
             <zeebe:ioMapping>
-              <zeebe:input source="=[&#10;  {&#10;    &quot;name&quot;: &quot;employeeName&quot;,&#10;    &quot;prompt&quot;: &quot;The employee's name in upper case, given name then family name, without titles or middle names. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;employerName&quot;,&#10;    &quot;prompt&quot;: &quot;The employer's legal name in upper case, without legal-form suffixes such as LTD, GMBH or INC. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;payPeriodStart&quot;,&#10;    &quot;prompt&quot;: &quot;First day of the pay period as YYYY-MM-DD. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;payPeriodEnd&quot;,&#10;    &quot;prompt&quot;: &quot;Last day of the pay period as YYYY-MM-DD. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;payDate&quot;,&#10;    &quot;prompt&quot;: &quot;The date the salary was paid as YYYY-MM-DD. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;grossPay&quot;,&#10;    &quot;prompt&quot;: &quot;Gross pay for this period as a plain number, without currency symbol or thousands separator. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;netPay&quot;,&#10;    &quot;prompt&quot;: &quot;Net pay (take-home pay) for this period as a plain number, without currency symbol or thousands separator. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;currency&quot;,&#10;    &quot;prompt&quot;: &quot;The currency as an ISO 4217 code. null if not present.&quot;&#10;  }&#10;]" target="input.taxonomyItems" />
-              <zeebe:input source="={&#10;  &quot;modelId&quot;: &quot;anthropic/claude-haiku-4.5&quot;,&#10;  &quot;temperature&quot;: 0&#10;}" target="input.converseData" />
+              <zeebe:input source="=[&#10;  {&#10;    &#34;name&#34;: &#34;employeeName&#34;,&#10;    &#34;prompt&#34;: &#34;The employee&#39;s name in upper case, given name then family name, without titles or middle names. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;employerName&#34;,&#10;    &#34;prompt&#34;: &#34;The employer&#39;s legal name in upper case, without legal-form suffixes such as LTD, GMBH or INC. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;payPeriodStart&#34;,&#10;    &#34;prompt&#34;: &#34;First day of the pay period as YYYY-MM-DD. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;payPeriodEnd&#34;,&#10;    &#34;prompt&#34;: &#34;Last day of the pay period as YYYY-MM-DD. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;payDate&#34;,&#10;    &#34;prompt&#34;: &#34;The date the salary was paid as YYYY-MM-DD. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;grossPay&#34;,&#10;    &#34;prompt&#34;: &#34;Gross pay for this period as a plain number, without currency symbol or thousands separator. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;netPay&#34;,&#10;    &#34;prompt&#34;: &#34;Net pay (take-home pay) for this period as a plain number, without currency symbol or thousands separator. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;currency&#34;,&#10;    &#34;prompt&#34;: &#34;The currency as an ISO 4217 code. null if not present.&#34;&#10;  }&#10;]" target="input.taxonomyItems" />
+              <zeebe:input source="={&#10;  &#34;modelId&#34;: &#34;anthropic/claude-haiku-4.5&#34;,&#10;  &#34;temperature&#34;: 0&#10;}" target="input.converseData" />
               <zeebe:input source="=document" target="input.document" />
               <zeebe:input source="multimodal" target="extractor.type" />
               <zeebe:input source="openAi" target="ai.type" />
               <zeebe:input source="=camunda.secrets.CAMUNDA_PROVIDED_LLM_API_ENDPOINT" target="ai.openAiEndpoint" />
-              <zeebe:input source="={&quot;Authorization&quot;: &quot;Bearer &quot; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
+              <zeebe:input source="={&#34;Authorization&#34;: &#34;Bearer &#34; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
             </zeebe:ioMapping>
             <zeebe:taskHeaders>
               <zeebe:header key="elementTemplateVersion" value="3" />
               <zeebe:header key="elementTemplateId" value="io.camunda.connector.IdpUnstructuredExtractionOutBoundTemplate.v1" />
               <zeebe:header key="resultVariable" value="extraction" />
               <zeebe:header key="resultExpression" />
-              <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&quot;IDP_FAILED&quot;, error.message)" />
+              <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&#34;IDP_FAILED&#34;, error.message)" />
               <zeebe:header key="retryBackoff" value="PT30S" />
               <zeebe:header key="jobTimeout" />
             </zeebe:taskHeaders>
@@ -164,20 +164,20 @@
           <bpmn:extensionElements>
             <zeebe:taskDefinition type="io.camunda:idp-unstructured-connector-template:1" retries="3" />
             <zeebe:ioMapping>
-              <zeebe:input source="=[&#10;  {&#10;    &quot;name&quot;: &quot;accountHolderName&quot;,&#10;    &quot;prompt&quot;: &quot;The account holder's name in upper case, given name then family name, without titles or middle names. If there are several holders, the first one. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;bankName&quot;,&#10;    &quot;prompt&quot;: &quot;The bank's name. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;statementPeriodStart&quot;,&#10;    &quot;prompt&quot;: &quot;First day of the statement period as YYYY-MM-DD. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;statementPeriodEnd&quot;,&#10;    &quot;prompt&quot;: &quot;Last day of the statement period as YYYY-MM-DD. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;closingBalance&quot;,&#10;    &quot;prompt&quot;: &quot;The closing balance as a plain number, negative if overdrawn, without currency symbol or thousands separator. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;currency&quot;,&#10;    &quot;prompt&quot;: &quot;The currency as an ISO 4217 code. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;salaryDeposits&quot;,&#10;    &quot;prompt&quot;: &quot;A JSON array of incoming salary or wage payments from an employer, each as an object with date (YYYY-MM-DD), amount (plain number) and payer (the payer's name in upper case, without legal-form suffixes such as LTD, GMBH or INC). Empty array if there are none.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;returnedPayments&quot;,&#10;    &quot;prompt&quot;: &quot;The number of returned, bounced or unpaid direct debits or cheques in the period, as a number. 0 if there are none.&quot;&#10;  }&#10;]" target="input.taxonomyItems" />
-              <zeebe:input source="={&#10;  &quot;modelId&quot;: &quot;anthropic/claude-haiku-4.5&quot;,&#10;  &quot;temperature&quot;: 0&#10;}" target="input.converseData" />
+              <zeebe:input source="=[&#10;  {&#10;    &#34;name&#34;: &#34;accountHolderName&#34;,&#10;    &#34;prompt&#34;: &#34;The account holder&#39;s name in upper case, given name then family name, without titles or middle names. If there are several holders, the first one. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;bankName&#34;,&#10;    &#34;prompt&#34;: &#34;The bank&#39;s name. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;statementPeriodStart&#34;,&#10;    &#34;prompt&#34;: &#34;First day of the statement period as YYYY-MM-DD. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;statementPeriodEnd&#34;,&#10;    &#34;prompt&#34;: &#34;Last day of the statement period as YYYY-MM-DD. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;closingBalance&#34;,&#10;    &#34;prompt&#34;: &#34;The closing balance as a plain number, negative if overdrawn, without currency symbol or thousands separator. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;currency&#34;,&#10;    &#34;prompt&#34;: &#34;The currency as an ISO 4217 code. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;salaryDeposits&#34;,&#10;    &#34;prompt&#34;: &#34;A JSON array of incoming salary or wage payments from an employer, each as an object with date (YYYY-MM-DD), amount (plain number) and payer (the payer&#39;s name in upper case, without legal-form suffixes such as LTD, GMBH or INC). Empty array if there are none.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;returnedPayments&#34;,&#10;    &#34;prompt&#34;: &#34;The number of returned, bounced or unpaid direct debits or cheques in the period, as a number. 0 if there are none.&#34;&#10;  }&#10;]" target="input.taxonomyItems" />
+              <zeebe:input source="={&#10;  &#34;modelId&#34;: &#34;anthropic/claude-haiku-4.5&#34;,&#10;  &#34;temperature&#34;: 0&#10;}" target="input.converseData" />
               <zeebe:input source="=document" target="input.document" />
               <zeebe:input source="multimodal" target="extractor.type" />
               <zeebe:input source="openAi" target="ai.type" />
               <zeebe:input source="=camunda.secrets.CAMUNDA_PROVIDED_LLM_API_ENDPOINT" target="ai.openAiEndpoint" />
-              <zeebe:input source="={&quot;Authorization&quot;: &quot;Bearer &quot; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
+              <zeebe:input source="={&#34;Authorization&#34;: &#34;Bearer &#34; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
             </zeebe:ioMapping>
             <zeebe:taskHeaders>
               <zeebe:header key="elementTemplateVersion" value="3" />
               <zeebe:header key="elementTemplateId" value="io.camunda.connector.IdpUnstructuredExtractionOutBoundTemplate.v1" />
               <zeebe:header key="resultVariable" value="extraction" />
               <zeebe:header key="resultExpression" />
-              <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&quot;IDP_FAILED&quot;, error.message)" />
+              <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&#34;IDP_FAILED&#34;, error.message)" />
               <zeebe:header key="retryBackoff" value="PT30S" />
               <zeebe:header key="jobTimeout" />
             </zeebe:taskHeaders>
@@ -189,20 +189,20 @@
           <bpmn:extensionElements>
             <zeebe:taskDefinition type="io.camunda:idp-unstructured-connector-template:1" retries="3" />
             <zeebe:ioMapping>
-              <zeebe:input source="=[&#10;  {&#10;    &quot;name&quot;: &quot;employeeName&quot;,&#10;    &quot;prompt&quot;: &quot;The employee's name in upper case, given name then family name, without titles or middle names. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;employerName&quot;,&#10;    &quot;prompt&quot;: &quot;The employer's legal name in upper case, without legal-form suffixes such as LTD, GMBH or INC. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;jobTitle&quot;,&#10;    &quot;prompt&quot;: &quot;The employee's job title. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;employmentStartDate&quot;,&#10;    &quot;prompt&quot;: &quot;The date employment started as YYYY-MM-DD. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;contractType&quot;,&#10;    &quot;prompt&quot;: &quot;One of PERMANENT, FIXED_TERM, CONTRACTOR, OTHER, based on how the letter describes the employment. null if the letter does not say.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;probationEndDate&quot;,&#10;    &quot;prompt&quot;: &quot;The end of the probation period as YYYY-MM-DD, if the letter mentions one. null otherwise.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;annualGrossSalary&quot;,&#10;    &quot;prompt&quot;: &quot;The annual gross salary as a plain number, without currency symbol or thousands separator, if stated. null otherwise.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;letterDate&quot;,&#10;    &quot;prompt&quot;: &quot;The date of the letter as YYYY-MM-DD. null if not present.&quot;&#10;  }&#10;]" target="input.taxonomyItems" />
-              <zeebe:input source="={&#10;  &quot;modelId&quot;: &quot;anthropic/claude-haiku-4.5&quot;,&#10;  &quot;temperature&quot;: 0&#10;}" target="input.converseData" />
+              <zeebe:input source="=[&#10;  {&#10;    &#34;name&#34;: &#34;employeeName&#34;,&#10;    &#34;prompt&#34;: &#34;The employee&#39;s name in upper case, given name then family name, without titles or middle names. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;employerName&#34;,&#10;    &#34;prompt&#34;: &#34;The employer&#39;s legal name in upper case, without legal-form suffixes such as LTD, GMBH or INC. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;jobTitle&#34;,&#10;    &#34;prompt&#34;: &#34;The employee&#39;s job title. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;employmentStartDate&#34;,&#10;    &#34;prompt&#34;: &#34;The date employment started as YYYY-MM-DD. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;contractType&#34;,&#10;    &#34;prompt&#34;: &#34;One of PERMANENT, FIXED_TERM, CONTRACTOR, OTHER, based on how the letter describes the employment. null if the letter does not say.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;probationEndDate&#34;,&#10;    &#34;prompt&#34;: &#34;The end of the probation period as YYYY-MM-DD, if the letter mentions one. null otherwise.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;annualGrossSalary&#34;,&#10;    &#34;prompt&#34;: &#34;The annual gross salary as a plain number, without currency symbol or thousands separator, if stated. null otherwise.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;letterDate&#34;,&#10;    &#34;prompt&#34;: &#34;The date of the letter as YYYY-MM-DD. null if not present.&#34;&#10;  }&#10;]" target="input.taxonomyItems" />
+              <zeebe:input source="={&#10;  &#34;modelId&#34;: &#34;anthropic/claude-haiku-4.5&#34;,&#10;  &#34;temperature&#34;: 0&#10;}" target="input.converseData" />
               <zeebe:input source="=document" target="input.document" />
               <zeebe:input source="multimodal" target="extractor.type" />
               <zeebe:input source="openAi" target="ai.type" />
               <zeebe:input source="=camunda.secrets.CAMUNDA_PROVIDED_LLM_API_ENDPOINT" target="ai.openAiEndpoint" />
-              <zeebe:input source="={&quot;Authorization&quot;: &quot;Bearer &quot; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
+              <zeebe:input source="={&#34;Authorization&#34;: &#34;Bearer &#34; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
             </zeebe:ioMapping>
             <zeebe:taskHeaders>
               <zeebe:header key="elementTemplateVersion" value="3" />
               <zeebe:header key="elementTemplateId" value="io.camunda.connector.IdpUnstructuredExtractionOutBoundTemplate.v1" />
               <zeebe:header key="resultVariable" value="extraction" />
               <zeebe:header key="resultExpression" />
-              <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&quot;IDP_FAILED&quot;, error.message)" />
+              <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&#34;IDP_FAILED&#34;, error.message)" />
               <zeebe:header key="retryBackoff" value="PT30S" />
               <zeebe:header key="jobTimeout" />
             </zeebe:taskHeaders>
@@ -214,20 +214,20 @@
           <bpmn:extensionElements>
             <zeebe:taskDefinition type="io.camunda:idp-unstructured-connector-template:1" retries="3" />
             <zeebe:ioMapping>
-              <zeebe:input source="=[&#10;  {&#10;    &quot;name&quot;: &quot;propertyAddress&quot;,&#10;    &quot;prompt&quot;: &quot;The full address of the valued property on one line. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;propertyPostcode&quot;,&#10;    &quot;prompt&quot;: &quot;The postcode or ZIP code of the valued property, in upper case without spaces. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;valuationDate&quot;,&#10;    &quot;prompt&quot;: &quot;The date of the valuation as YYYY-MM-DD. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;marketValue&quot;,&#10;    &quot;prompt&quot;: &quot;The market value the valuer gives, as a plain number without currency symbol or thousands separator. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;currency&quot;,&#10;    &quot;prompt&quot;: &quot;The currency as an ISO 4217 code. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;valuerName&quot;,&#10;    &quot;prompt&quot;: &quot;The name of the valuer or valuation firm. null if not present.&quot;&#10;  },&#10;  {&#10;    &quot;name&quot;: &quot;materialConcerns&quot;,&#10;    &quot;prompt&quot;: &quot;A one-sentence summary of any defects, risks or conditions the valuer says affect the value or lending, for example structural issues, flood risk or a short lease. null if the report mentions none.&quot;&#10;  }&#10;]" target="input.taxonomyItems" />
-              <zeebe:input source="={&#10;  &quot;modelId&quot;: &quot;anthropic/claude-haiku-4.5&quot;,&#10;  &quot;temperature&quot;: 0&#10;}" target="input.converseData" />
+              <zeebe:input source="=[&#10;  {&#10;    &#34;name&#34;: &#34;propertyAddress&#34;,&#10;    &#34;prompt&#34;: &#34;The full address of the valued property on one line. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;propertyPostcode&#34;,&#10;    &#34;prompt&#34;: &#34;The postcode or ZIP code of the valued property, in upper case without spaces. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;valuationDate&#34;,&#10;    &#34;prompt&#34;: &#34;The date of the valuation as YYYY-MM-DD. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;marketValue&#34;,&#10;    &#34;prompt&#34;: &#34;The market value the valuer gives, as a plain number without currency symbol or thousands separator. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;currency&#34;,&#10;    &#34;prompt&#34;: &#34;The currency as an ISO 4217 code. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;valuerName&#34;,&#10;    &#34;prompt&#34;: &#34;The name of the valuer or valuation firm. null if not present.&#34;&#10;  },&#10;  {&#10;    &#34;name&#34;: &#34;materialConcerns&#34;,&#10;    &#34;prompt&#34;: &#34;A one-sentence summary of any defects, risks or conditions the valuer says affect the value or lending, for example structural issues, flood risk or a short lease. null if the report mentions none.&#34;&#10;  }&#10;]" target="input.taxonomyItems" />
+              <zeebe:input source="={&#10;  &#34;modelId&#34;: &#34;anthropic/claude-haiku-4.5&#34;,&#10;  &#34;temperature&#34;: 0&#10;}" target="input.converseData" />
               <zeebe:input source="=document" target="input.document" />
               <zeebe:input source="multimodal" target="extractor.type" />
               <zeebe:input source="openAi" target="ai.type" />
               <zeebe:input source="=camunda.secrets.CAMUNDA_PROVIDED_LLM_API_ENDPOINT" target="ai.openAiEndpoint" />
-              <zeebe:input source="={&quot;Authorization&quot;: &quot;Bearer &quot; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
+              <zeebe:input source="={&#34;Authorization&#34;: &#34;Bearer &#34; + camunda.secrets.CAMUNDA_PROVIDED_LLM_API_KEY}" target="ai.openAiHeaders" />
             </zeebe:ioMapping>
             <zeebe:taskHeaders>
               <zeebe:header key="elementTemplateVersion" value="3" />
               <zeebe:header key="elementTemplateId" value="io.camunda.connector.IdpUnstructuredExtractionOutBoundTemplate.v1" />
               <zeebe:header key="resultVariable" value="extraction" />
               <zeebe:header key="resultExpression" />
-              <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&quot;IDP_FAILED&quot;, error.message)" />
+              <zeebe:header key="errorExpression" value="=if error = null then null else bpmnError(&#34;IDP_FAILED&#34;, error.message)" />
               <zeebe:header key="retryBackoff" value="PT30S" />
               <zeebe:header key="jobTimeout" />
             </zeebe:taskHeaders>
@@ -312,7 +312,7 @@
     </bpmn:exclusiveGateway>
     <bpmn:scriptTask id="Task_CompareDocuments" name="Compare documents">
       <bpmn:extensionElements>
-        <zeebe:script expression="={&#10;  refDate: if checkDate = null then today() else date(checkDate),&#10;  first: function(t) (allDocuments[documentType = t])[-1].fields,&#10;  id: first(&quot;ID&quot;),&#10;  pay: (sort(allDocuments[documentType = &quot;PAY_STUB&quot;].fields,&#10;             function(a, b) a.payDate &gt; b.payDate))[1],&#10;  bank: first(&quot;BANK_STATEMENT&quot;),&#10;  job: first(&quot;EMPLOYMENT_LETTER&quot;),&#10;  val: first(&quot;PROPERTY_VALUATION&quot;),&#10;  salaryFromEmployer: (bank.salaryDeposits[upper case(payer) = upper case(pay.employerName)])[1].amount,&#10;  applicantUpper: upper case(applicantName),&#10;&#10;  result: {&#10;    missingFields: [&#10;      if id.fullName = null then &quot;ID: name&quot; else null,&#10;      if id.expiryDate = null then &quot;ID: expiry date&quot; else null,&#10;      if pay.netPay = null then &quot;Pay stub: net pay&quot; else null,&#10;      if pay.payDate = null then &quot;Pay stub: pay date&quot; else null,&#10;      if bank.accountHolderName = null then &quot;Bank statement: account holder&quot; else null,&#10;      if job.employerName = null then &quot;Employment letter: employer&quot; else null,&#10;      if val.marketValue = null then &quot;Valuation: market value&quot; else null&#10;    ][item != null],&#10;&#10;    namesMatch: id.fullName = pay.employeeName&#10;      and id.fullName = bank.accountHolderName&#10;      and id.fullName = job.employeeName,&#10;    applicantMatchesId: contains(applicantUpper, id.fullName) or contains(id.fullName, applicantUpper),&#10;    idValid: id.expiryDate != null and date(id.expiryDate) &gt; refDate,&#10;    payStubRecent: pay.payDate != null and date(pay.payDate) &gt;= refDate - duration(&quot;P60D&quot;),&#10;    salaryFound: salaryFromEmployer != null,&#10;    incomeMatchesDeposit: salaryFromEmployer != null and pay.netPay != null&#10;      and abs(salaryFromEmployer - pay.netPay) &lt;= pay.netPay * 0.05,&#10;    employerMatches: pay.employerName = job.employerName,&#10;    permanentEmployment: job.contractType = &quot;PERMANENT&quot;,&#10;    probationOver: job.probationEndDate = null or date(job.probationEndDate) &lt; refDate,&#10;    noReturnedPayments: bank.returnedPayments = null or bank.returnedPayments = 0,&#10;    propertyMatches: val.propertyPostcode = upper case(replace(propertyPostcode, &quot; &quot;, &quot;&quot;)),&#10;    loanToValue: if val.marketValue = null or val.marketValue = 0 then null else loanAmount / val.marketValue,&#10;    valuationConcerns: val.materialConcerns&#10;  }&#10;}.result" resultVariable="checks" />
+        <zeebe:script expression="={&#10;  refDate: if checkDate = null then today() else date(checkDate),&#10;  first: function(t) (allDocuments[documentType = t])[-1].fields,&#10;  id: first(&#34;ID&#34;),&#10;  pay: (sort(allDocuments[documentType = &#34;PAY_STUB&#34;].fields,&#10;             function(a, b) a.payDate &#62; b.payDate))[1],&#10;  bank: first(&#34;BANK_STATEMENT&#34;),&#10;  job: first(&#34;EMPLOYMENT_LETTER&#34;),&#10;  val: first(&#34;PROPERTY_VALUATION&#34;),&#10;  salaryFromEmployer: (bank.salaryDeposits[upper case(payer) = upper case(pay.employerName)])[1].amount,&#10;  applicantUpper: upper case(applicantName),&#10;&#10;  result: {&#10;    missingFields: [&#10;      if id.fullName = null then &#34;ID: name&#34; else null,&#10;      if id.expiryDate = null then &#34;ID: expiry date&#34; else null,&#10;      if pay.netPay = null then &#34;Pay stub: net pay&#34; else null,&#10;      if pay.payDate = null then &#34;Pay stub: pay date&#34; else null,&#10;      if bank.accountHolderName = null then &#34;Bank statement: account holder&#34; else null,&#10;      if job.employerName = null then &#34;Employment letter: employer&#34; else null,&#10;      if val.marketValue = null then &#34;Valuation: market value&#34; else null&#10;    ][item != null],&#10;&#10;    namesMatch: id.fullName = pay.employeeName&#10;      and id.fullName = bank.accountHolderName&#10;      and id.fullName = job.employeeName,&#10;    applicantMatchesId: contains(applicantUpper, id.fullName) or contains(id.fullName, applicantUpper),&#10;    idValid: id.expiryDate != null and date(id.expiryDate) &#62; refDate,&#10;    payStubRecent: pay.payDate != null and date(pay.payDate) &#62;= refDate - duration(&#34;P60D&#34;),&#10;    salaryFound: salaryFromEmployer != null,&#10;    incomeMatchesDeposit: salaryFromEmployer != null and pay.netPay != null&#10;      and abs(salaryFromEmployer - pay.netPay) &#60;= pay.netPay * 0.05,&#10;    employerMatches: pay.employerName = job.employerName,&#10;    permanentEmployment: job.contractType = &#34;PERMANENT&#34;,&#10;    probationOver: job.probationEndDate = null or date(job.probationEndDate) &#60; refDate,&#10;    noReturnedPayments: bank.returnedPayments = null or bank.returnedPayments = 0,&#10;    propertyMatches: val.propertyPostcode = upper case(replace(propertyPostcode, &#34; &#34;, &#34;&#34;)),&#10;    loanToValue: if val.marketValue = null or val.marketValue = 0 then null else loanAmount / val.marketValue,&#10;    valuationConcerns: val.materialConcerns&#10;  }&#10;}.result" resultVariable="checks" />
       </bpmn:extensionElements>
       <bpmn:incoming>SequenceFlow_PackageComplete</bpmn:incoming>
       <bpmn:outgoing>SequenceFlow_ToFindApplicationIssues</bpmn:outgoing>
@@ -412,33 +412,231 @@
   <bpmn:error id="Error_IdpFailed" name="IDP failed" errorCode="IDP_FAILED" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="MortgageApplicationDocumentCheckProcess">
-      <bpmndi:BPMNShape id="Gateway_ReadyForUnderwriting_di" bpmnElement="Gateway_ReadyForUnderwriting" isMarkerVisible="true">
-        <dc:Bounds x="2480" y="295" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_HandOverToUnderwriting_di" bpmnElement="Task_HandOverToUnderwriting">
-        <dc:Bounds x="2610" y="280" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndEvent_ReadyForUnderwriting_di" bpmnElement="EndEvent_ReadyForUnderwriting">
-        <dc:Bounds x="2782" y="302" width="36" height="36" />
+      <bpmndi:BPMNShape id="StartEvent_ApplicationReceived_di" bpmnElement="StartEvent_ApplicationReceived">
+        <dc:Bounds x="77" y="302" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2770" y="338" width="60" height="27" />
+          <dc:Bounds x="43" y="345" width="103" height="27" />
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndEvent_ApplicationRejected_di" bpmnElement="EndEvent_ApplicationRejected">
-        <dc:Bounds x="2782" y="462" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2773" y="498" width="54" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_RequestMissingDocuments_di" bpmnElement="Task_RequestMissingDocuments">
-        <dc:Bounds x="1630" y="630" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_DocumentsRequested_di" bpmnElement="Gateway_DocumentsRequested" isMarkerVisible="true">
-        <dc:Bounds x="1830" y="645" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_DocumentsReceived_di" bpmnElement="Gateway_DocumentsReceived" isMarkerVisible="true">
         <dc:Bounds x="155" y="295" width="50" height="50" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ProcessEachDocument_di" bpmnElement="Task_ProcessEachDocument" isExpanded="true">
+        <dc:Bounds x="255" y="40" width="1215" height="590" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_DocumentReceived_di" bpmnElement="StartEvent_DocumentReceived">
+        <dc:Bounds x="287" y="302" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="279" y="345" width="51" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ClassifyDocument_di" bpmnElement="Task_ClassifyDocument">
+        <dc:Bounds x="365" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_DocumentTypeCertain_di" bpmnElement="Gateway_DocumentTypeCertain" isMarkerVisible="true">
+        <dc:Bounds x="515" y="295" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="506" y="273" width="67" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ConfirmDocumentType_di" bpmnElement="Task_ConfirmDocumentType">
+        <dc:Bounds x="605" y="380" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_DocumentTypeKnown_di" bpmnElement="Gateway_DocumentTypeKnown" isMarkerVisible="true">
+        <dc:Bounds x="755" y="295" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_DocumentProcessed_di" bpmnElement="EndEvent_DocumentProcessed">
+        <dc:Bounds x="1412" y="302" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_TypeConfirmationNeeded_di" bpmnElement="Gateway_TypeConfirmationNeeded" isMarkerVisible="true">
+        <dc:Bounds x="515" y="395" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ExtractDocumentData_di" bpmnElement="Task_ExtractDocumentData" isExpanded="true">
+        <dc:Bounds x="850" y="80" width="450" height="490" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_DocumentType_di" bpmnElement="Gateway_DocumentType" isMarkerVisible="true">
+        <dc:Bounds x="935" y="295" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="988" y="327" width="48" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ExtractIdentityDocument_di" bpmnElement="Task_ExtractIdentityDocument">
+        <dc:Bounds x="1040" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ExtractPayStub_di" bpmnElement="Task_ExtractPayStub">
+        <dc:Bounds x="1040" y="190" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ExtractBankStatement_di" bpmnElement="Task_ExtractBankStatement">
+        <dc:Bounds x="1040" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ExtractEmploymentLetter_di" bpmnElement="Task_ExtractEmploymentLetter">
+        <dc:Bounds x="1040" y="370" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ExtractPropertyValuation_di" bpmnElement="Task_ExtractPropertyValuation">
+        <dc:Bounds x="1040" y="460" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_DocumentDataExtracted_di" bpmnElement="Gateway_DocumentDataExtracted" isMarkerVisible="true">
+        <dc:Bounds x="1180" y="295" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_ExtractionStarted_di" bpmnElement="StartEvent_ExtractionStarted">
+        <dc:Bounds x="872" y="302" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_DocumentDataExtracted_di" bpmnElement="EndEvent_DocumentDataExtracted">
+        <dc:Bounds x="1242" y="302" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_OtherDocument_di" bpmnElement="SequenceFlow_OtherDocument">
+        <di:waypoint x="960" y="345" />
+        <di:waypoint x="960" y="550" />
+        <di:waypoint x="1205" y="550" />
+        <di:waypoint x="1205" y="345" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1075" y="553" width="30" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_DocumentDataExtracted_di" bpmnElement="SequenceFlow_DocumentDataExtracted">
+        <di:waypoint x="1230" y="320" />
+        <di:waypoint x="1242" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_IdentityDocument_di" bpmnElement="SequenceFlow_IdentityDocument">
+        <di:waypoint x="960" y="295" />
+        <di:waypoint x="960" y="140" />
+        <di:waypoint x="1040" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="972" y="110" width="62" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_IdentityDocumentExtracted_di" bpmnElement="SequenceFlow_IdentityDocumentExtracted">
+        <di:waypoint x="1140" y="140" />
+        <di:waypoint x="1205" y="140" />
+        <di:waypoint x="1205" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_PayStub_di" bpmnElement="SequenceFlow_PayStub">
+        <di:waypoint x="960" y="295" />
+        <di:waypoint x="960" y="230" />
+        <di:waypoint x="1040" y="230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="972" y="200" width="62" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_PayStubExtracted_di" bpmnElement="SequenceFlow_PayStubExtracted">
+        <di:waypoint x="1140" y="230" />
+        <di:waypoint x="1205" y="230" />
+        <di:waypoint x="1205" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_BankStatement_di" bpmnElement="SequenceFlow_BankStatement">
+        <di:waypoint x="985" y="320" />
+        <di:waypoint x="1040" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="972" y="290" width="62" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_BankStatementExtracted_di" bpmnElement="SequenceFlow_BankStatementExtracted">
+        <di:waypoint x="1140" y="320" />
+        <di:waypoint x="1180" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_EmploymentLetter_di" bpmnElement="SequenceFlow_EmploymentLetter">
+        <di:waypoint x="960" y="345" />
+        <di:waypoint x="960" y="410" />
+        <di:waypoint x="1040" y="410" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="972" y="380" width="62" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_EmploymentLetterExtracted_di" bpmnElement="SequenceFlow_EmploymentLetterExtracted">
+        <di:waypoint x="1140" y="410" />
+        <di:waypoint x="1205" y="410" />
+        <di:waypoint x="1205" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_PropertyValuation_di" bpmnElement="SequenceFlow_PropertyValuation">
+        <di:waypoint x="960" y="345" />
+        <di:waypoint x="960" y="500" />
+        <di:waypoint x="1040" y="500" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="972" y="470" width="62" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_PropertyValuationExtracted_di" bpmnElement="SequenceFlow_PropertyValuationExtracted">
+        <di:waypoint x="1140" y="500" />
+        <di:waypoint x="1205" y="500" />
+        <di:waypoint x="1205" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ExtractionStarted_di" bpmnElement="SequenceFlow_ExtractionStarted">
+        <di:waypoint x="908" y="320" />
+        <di:waypoint x="935" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Gateway_DocumentHandled_di" bpmnElement="Gateway_DocumentHandled" isMarkerVisible="true">
+        <dc:Bounds x="1330" y="295" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BoundaryEvent_ExtractionFailed_di" bpmnElement="BoundaryEvent_ExtractionFailed">
+        <dc:Bounds x="1157" y="552" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1180" y="593" width="79" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_TypeCertain_di" bpmnElement="TextAnnotation_TypeCertain">
+        <dc:Bounds x="460" y="130" width="170" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BoundaryEvent_ClassificationFailed_di" bpmnElement="BoundaryEvent_ClassificationFailed">
+        <dc:Bounds x="397" y="342" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_DocumentReceived_di" bpmnElement="SequenceFlow_DocumentReceived">
+        <di:waypoint x="323" y="320" />
+        <di:waypoint x="365" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToDocumentTypeCertain_di" bpmnElement="SequenceFlow_ToDocumentTypeCertain">
+        <di:waypoint x="465" y="320" />
+        <di:waypoint x="515" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_TypeCertain_di" bpmnElement="SequenceFlow_TypeCertain">
+        <di:waypoint x="565" y="320" />
+        <di:waypoint x="755" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="650" y="302" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_TypeNotCertain_di" bpmnElement="SequenceFlow_TypeNotCertain">
+        <di:waypoint x="540" y="345" />
+        <di:waypoint x="540" y="395" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="546" y="360" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_TypeConfirmed_di" bpmnElement="SequenceFlow_TypeConfirmed">
+        <di:waypoint x="705" y="420" />
+        <di:waypoint x="780" y="420" />
+        <di:waypoint x="780" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToExtractDocumentData_di" bpmnElement="SequenceFlow_ToExtractDocumentData">
+        <di:waypoint x="805" y="320" />
+        <di:waypoint x="850" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ClassificationFailed_di" bpmnElement="SequenceFlow_ClassificationFailed">
+        <di:waypoint x="415" y="378" />
+        <di:waypoint x="415" y="420" />
+        <di:waypoint x="515" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToConfirmDocumentType_di" bpmnElement="SequenceFlow_ToConfirmDocumentType">
+        <di:waypoint x="565" y="420" />
+        <di:waypoint x="605" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToDocumentHandled_di" bpmnElement="SequenceFlow_ToDocumentHandled">
+        <di:waypoint x="1300" y="320" />
+        <di:waypoint x="1330" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ExtractionFailed_di" bpmnElement="SequenceFlow_ExtractionFailed">
+        <di:waypoint x="1175" y="588" />
+        <di:waypoint x="1175" y="610" />
+        <di:waypoint x="1355" y="610" />
+        <di:waypoint x="1355" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_DocumentProcessed_di" bpmnElement="SequenceFlow_DocumentProcessed">
+        <di:waypoint x="1380" y="320" />
+        <di:waypoint x="1412" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_TypeCertain_di" bpmnElement="Association_TypeCertain">
+        <di:waypoint x="540" y="295" />
+        <di:waypoint x="540" y="230" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Task_CollectProcessedDocuments_di" bpmnElement="Task_CollectProcessedDocuments">
         <dc:Bounds x="1530" y="280" width="100" height="80" />
       </bpmndi:BPMNShape>
@@ -470,43 +668,43 @@
       <bpmndi:BPMNShape id="Gateway_ReviewDecision_di" bpmnElement="Gateway_ReviewDecision" isMarkerVisible="true">
         <dc:Bounds x="2480" y="455" width="50" height="50" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="StartEvent_ApplicationReceived_di" bpmnElement="StartEvent_ApplicationReceived">
-        <dc:Bounds x="77" y="302" width="36" height="36" />
+      <bpmndi:BPMNShape id="Gateway_ReadyForUnderwriting_di" bpmnElement="Gateway_ReadyForUnderwriting" isMarkerVisible="true">
+        <dc:Bounds x="2480" y="295" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_HandOverToUnderwriting_di" bpmnElement="Task_HandOverToUnderwriting">
+        <dc:Bounds x="2610" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_ReadyForUnderwriting_di" bpmnElement="EndEvent_ReadyForUnderwriting">
+        <dc:Bounds x="2782" y="302" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="43" y="345" width="103" height="27" />
+          <dc:Bounds x="2770" y="338" width="60" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_ProcessEachDocument_di" bpmnElement="Task_ProcessEachDocument" isExpanded="true">
-        <dc:Bounds x="255" y="40" width="1215" height="560" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="StartEvent_DocumentReceived_di" bpmnElement="StartEvent_DocumentReceived">
-        <dc:Bounds x="287" y="302" width="36" height="36" />
+      <bpmndi:BPMNShape id="EndEvent_ApplicationRejected_di" bpmnElement="EndEvent_ApplicationRejected">
+        <dc:Bounds x="2782" y="462" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="279" y="345" width="51" height="27" />
+          <dc:Bounds x="2773" y="498" width="54" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_ClassifyDocument_di" bpmnElement="Task_ClassifyDocument">
-        <dc:Bounds x="365" y="280" width="100" height="80" />
+      <bpmndi:BPMNShape id="Gateway_DocumentsRequested_di" bpmnElement="Gateway_DocumentsRequested" isMarkerVisible="true">
+        <dc:Bounds x="1830" y="645" width="50" height="50" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_DocumentTypeCertain_di" bpmnElement="Gateway_DocumentTypeCertain" isMarkerVisible="true">
-        <dc:Bounds x="515" y="295" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="506" y="273" width="67" height="14" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Task_RequestMissingDocuments_di" bpmnElement="Task_RequestMissingDocuments">
+        <dc:Bounds x="1630" y="630" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_ConfirmDocumentType_di" bpmnElement="Task_ConfirmDocumentType">
-        <dc:Bounds x="605" y="380" width="100" height="80" />
+      <bpmndi:BPMNShape id="TextAnnotation_ProcessPurpose_di" bpmnElement="TextAnnotation_ProcessPurpose">
+        <dc:Bounds x="20" y="90" width="215" height="170" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_DocumentTypeKnown_di" bpmnElement="Gateway_DocumentTypeKnown" isMarkerVisible="true">
-        <dc:Bounds x="755" y="295" width="50" height="50" />
+      <bpmndi:BPMNShape id="TextAnnotation_PackageComplete_di" bpmnElement="TextAnnotation_PackageComplete">
+        <dc:Bounds x="1770" y="110" width="190" height="90" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="SequenceFlow_DocumentReceived_di" bpmnElement="SequenceFlow_DocumentReceived">
-        <di:waypoint x="323" y="320" />
-        <di:waypoint x="365" y="320" />
+      <bpmndi:BPMNEdge id="SequenceFlow_ApplicationReceived_di" bpmnElement="SequenceFlow_ApplicationReceived">
+        <di:waypoint x="113" y="320" />
+        <di:waypoint x="155" y="320" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_ToDocumentTypeCertain_di" bpmnElement="SequenceFlow_ToDocumentTypeCertain">
-        <di:waypoint x="465" y="320" />
-        <di:waypoint x="515" y="320" />
+      <bpmndi:BPMNEdge id="SequenceFlow_ToProcessEachDocument_di" bpmnElement="SequenceFlow_ToProcessEachDocument">
+        <di:waypoint x="205" y="320" />
+        <di:waypoint x="255" y="320" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SequenceFlow_ToCollectProcessedDocuments_di" bpmnElement="SequenceFlow_ToCollectProcessedDocuments">
         <di:waypoint x="1470" y="320" />
@@ -530,6 +728,10 @@
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1863" y="486" width="15" height="14" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_ToRequestMissingDocuments_di" bpmnElement="SequenceFlow_ToRequestMissingDocuments">
+        <di:waypoint x="1830" y="670" />
+        <di:waypoint x="1730" y="670" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SequenceFlow_NewDocumentsUploaded_di" bpmnElement="SequenceFlow_NewDocumentsUploaded">
         <di:waypoint x="1630" y="670" />
@@ -590,209 +792,10 @@
         <di:waypoint x="2710" y="320" />
         <di:waypoint x="2782" y="320" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_ToRequestMissingDocuments_di" bpmnElement="SequenceFlow_ToRequestMissingDocuments">
-        <di:waypoint x="1830" y="670" />
-        <di:waypoint x="1730" y="670" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_ApplicationReceived_di" bpmnElement="SequenceFlow_ApplicationReceived">
-        <di:waypoint x="113" y="320" />
-        <di:waypoint x="155" y="320" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_ToProcessEachDocument_di" bpmnElement="SequenceFlow_ToProcessEachDocument">
-        <di:waypoint x="205" y="320" />
-        <di:waypoint x="255" y="320" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="BoundaryEvent_ClassificationFailed_di" bpmnElement="BoundaryEvent_ClassificationFailed">
-        <dc:Bounds x="397" y="342" width="36" height="36" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_TypeConfirmationNeeded_di" bpmnElement="Gateway_TypeConfirmationNeeded" isMarkerVisible="true">
-        <dc:Bounds x="515" y="395" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="SequenceFlow_TypeNotCertain_di" bpmnElement="SequenceFlow_TypeNotCertain">
-        <di:waypoint x="540" y="345" />
-        <di:waypoint x="540" y="395" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="546" y="360" width="15" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_ClassificationFailed_di" bpmnElement="SequenceFlow_ClassificationFailed">
-        <di:waypoint x="415" y="378" />
-        <di:waypoint x="415" y="420" />
-        <di:waypoint x="515" y="420" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_ToConfirmDocumentType_di" bpmnElement="SequenceFlow_ToConfirmDocumentType">
-        <di:waypoint x="565" y="420" />
-        <di:waypoint x="605" y="420" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_TypeConfirmed_di" bpmnElement="SequenceFlow_TypeConfirmed">
-        <di:waypoint x="705" y="420" />
-        <di:waypoint x="780" y="420" />
-        <di:waypoint x="780" y="345" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_TypeCertain_di" bpmnElement="SequenceFlow_TypeCertain">
-        <di:waypoint x="565" y="320" />
-        <di:waypoint x="755" y="320" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="650" y="302" width="20" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Task_ExtractDocumentData_di" bpmnElement="Task_ExtractDocumentData" isExpanded="true">
-        <dc:Bounds x="850" y="80" width="450" height="485" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="StartEvent_ExtractionStarted_di" bpmnElement="StartEvent_ExtractionStarted">
-        <dc:Bounds x="872" y="302" width="36" height="36" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_DocumentType_di" bpmnElement="Gateway_DocumentType" isMarkerVisible="true">
-        <dc:Bounds x="935" y="295" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="988" y="327" width="48" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_ExtractIdentityDocument_di" bpmnElement="Task_ExtractIdentityDocument">
-        <dc:Bounds x="1040" y="100" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="SequenceFlow_IdentityDocument_di" bpmnElement="SequenceFlow_IdentityDocument">
-        <di:waypoint x="960" y="295" />
-        <di:waypoint x="960" y="140" />
-        <di:waypoint x="1040" y="140" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="972" y="110" width="62" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_IdentityDocumentExtracted_di" bpmnElement="SequenceFlow_IdentityDocumentExtracted">
-        <di:waypoint x="1140" y="140" />
-        <di:waypoint x="1205" y="140" />
-        <di:waypoint x="1205" y="295" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Task_ExtractPayStub_di" bpmnElement="Task_ExtractPayStub">
-        <dc:Bounds x="1040" y="190" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="SequenceFlow_PayStub_di" bpmnElement="SequenceFlow_PayStub">
-        <di:waypoint x="960" y="295" />
-        <di:waypoint x="960" y="230" />
-        <di:waypoint x="1040" y="230" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="972" y="200" width="62" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_PayStubExtracted_di" bpmnElement="SequenceFlow_PayStubExtracted">
-        <di:waypoint x="1140" y="230" />
-        <di:waypoint x="1205" y="230" />
-        <di:waypoint x="1205" y="295" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Task_ExtractBankStatement_di" bpmnElement="Task_ExtractBankStatement">
-        <dc:Bounds x="1040" y="280" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="SequenceFlow_BankStatement_di" bpmnElement="SequenceFlow_BankStatement">
-        <di:waypoint x="985" y="320" />
-        <di:waypoint x="1040" y="320" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="972" y="290" width="62" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_BankStatementExtracted_di" bpmnElement="SequenceFlow_BankStatementExtracted">
-        <di:waypoint x="1140" y="320" />
-        <di:waypoint x="1180" y="320" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Task_ExtractEmploymentLetter_di" bpmnElement="Task_ExtractEmploymentLetter">
-        <dc:Bounds x="1040" y="370" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="SequenceFlow_EmploymentLetter_di" bpmnElement="SequenceFlow_EmploymentLetter">
-        <di:waypoint x="960" y="345" />
-        <di:waypoint x="960" y="410" />
-        <di:waypoint x="1040" y="410" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="972" y="380" width="62" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_EmploymentLetterExtracted_di" bpmnElement="SequenceFlow_EmploymentLetterExtracted">
-        <di:waypoint x="1140" y="410" />
-        <di:waypoint x="1205" y="410" />
-        <di:waypoint x="1205" y="345" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Task_ExtractPropertyValuation_di" bpmnElement="Task_ExtractPropertyValuation">
-        <dc:Bounds x="1040" y="460" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="SequenceFlow_PropertyValuation_di" bpmnElement="SequenceFlow_PropertyValuation">
-        <di:waypoint x="960" y="345" />
-        <di:waypoint x="960" y="500" />
-        <di:waypoint x="1040" y="500" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="972" y="470" width="62" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_PropertyValuationExtracted_di" bpmnElement="SequenceFlow_PropertyValuationExtracted">
-        <di:waypoint x="1140" y="500" />
-        <di:waypoint x="1205" y="500" />
-        <di:waypoint x="1205" y="345" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Gateway_DocumentDataExtracted_di" bpmnElement="Gateway_DocumentDataExtracted" isMarkerVisible="true">
-        <dc:Bounds x="1180" y="295" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndEvent_DocumentDataExtracted_di" bpmnElement="EndEvent_DocumentDataExtracted">
-        <dc:Bounds x="1242" y="302" width="36" height="36" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="SequenceFlow_ExtractionStarted_di" bpmnElement="SequenceFlow_ExtractionStarted">
-        <di:waypoint x="908" y="320" />
-        <di:waypoint x="935" y="320" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_OtherDocument_di" bpmnElement="SequenceFlow_OtherDocument">
-        <di:waypoint x="960" y="345" />
-        <di:waypoint x="960" y="550" />
-        <di:waypoint x="1205" y="550" />
-        <di:waypoint x="1205" y="345" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1075" y="532" width="30" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_DocumentDataExtracted_di" bpmnElement="SequenceFlow_DocumentDataExtracted">
-        <di:waypoint x="1230" y="320" />
-        <di:waypoint x="1242" y="320" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_ToExtractDocumentData_di" bpmnElement="SequenceFlow_ToExtractDocumentData">
-        <di:waypoint x="805" y="320" />
-        <di:waypoint x="850" y="320" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="BoundaryEvent_ExtractionFailed_di" bpmnElement="BoundaryEvent_ExtractionFailed">
-        <dc:Bounds x="1157" y="547" width="36" height="36" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_DocumentHandled_di" bpmnElement="Gateway_DocumentHandled" isMarkerVisible="true">
-        <dc:Bounds x="1330" y="295" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndEvent_DocumentProcessed_di" bpmnElement="EndEvent_DocumentProcessed">
-        <dc:Bounds x="1412" y="302" width="36" height="36" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="SequenceFlow_ToDocumentHandled_di" bpmnElement="SequenceFlow_ToDocumentHandled">
-        <di:waypoint x="1300" y="320" />
-        <di:waypoint x="1330" y="320" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_ExtractionFailed_di" bpmnElement="SequenceFlow_ExtractionFailed">
-        <di:waypoint x="1175" y="583" />
-        <di:waypoint x="1175" y="590" />
-        <di:waypoint x="1355" y="590" />
-        <di:waypoint x="1355" y="345" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_DocumentProcessed_di" bpmnElement="SequenceFlow_DocumentProcessed">
-        <di:waypoint x="1380" y="320" />
-        <di:waypoint x="1412" y="320" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="TextAnnotation_ProcessPurpose_di" bpmnElement="TextAnnotation_ProcessPurpose">
-        <dc:Bounds x="20" y="90" width="215" height="170" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Association_ProcessPurpose_di" bpmnElement="Association_ProcessPurpose">
         <di:waypoint x="95" y="302" />
         <di:waypoint x="95" y="260" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="TextAnnotation_TypeCertain_di" bpmnElement="TextAnnotation_TypeCertain">
-        <dc:Bounds x="460" y="130" width="170" height="100" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Association_TypeCertain_di" bpmnElement="Association_TypeCertain">
-        <di:waypoint x="540" y="295" />
-        <di:waypoint x="540" y="230" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="TextAnnotation_PackageComplete_di" bpmnElement="TextAnnotation_PackageComplete">
-        <dc:Bounds x="1770" y="110" width="190" height="90" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Association_PackageComplete_di" bpmnElement="Association_PackageComplete">
         <di:waypoint x="1855" y="295" />
         <di:waypoint x="1855" y="200" />
