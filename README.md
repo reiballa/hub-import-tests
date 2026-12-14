@@ -13,6 +13,10 @@ A draft Camunda Blueprint for intelligent document processing (IDP). It shows ho
 unstructured extraction work together in one process, with business rules and human review around
 them.
 
+> [!IMPORTANT]
+> **Requires Camunda 8.11 or later.** Its IDP templates are built on version 3 of the IDP base
+> templates, which first ship with 8.11. They can't be loaded on 8.10 or earlier.
+
 An applicant uploads a mortgage application package. The process sorts the documents, reads them,
 checks that the package is complete and that the documents agree with each other, and then either
 hands the application to underwriting or asks a person to review it.

@@ -1,6 +1,6 @@
 {
   "executionPlatform": "Camunda Cloud",
-  "executionPlatformVersion": "8.10.0",
+  "executionPlatformVersion": "8.11.0",
   "exporter": {
     "name": "Camunda Web Modeler",
     "version": "2df0382"

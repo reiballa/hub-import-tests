@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
   "name": "Classify mortgage documents",
   "id": "idp-classification-connector-9204d7ed-567a-4b10-a7b6-9f33c871d9fa",
-  "version": 3,
+  "version": 4,
   "documentationRef": "https://docs.camunda.io/docs/8.10/guides/",
   "category": {
     "id": "idpExtractionProject",
@@ -15,7 +15,7 @@
     "value": "bpmn:ServiceTask"
   },
   "engines": {
-    "camunda": "^8.10"
+    "camunda": "^8.11"
   },
   "groups": [
     {

@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
   "name": "Extract bank statement",
   "id": "idp-unstructured-extraction-connector-4531591a-8af9-42e5-be26-b6326028deab",
-  "version": 2,
+  "version": 3,
   "documentationRef": "https://docs.camunda.io/docs/8.10/guides/",
   "category": {
     "id": "idpExtractionProject",
@@ -15,7 +15,7 @@
     "value": "bpmn:ServiceTask"
   },
   "engines": {
-    "camunda": "^8.10"
+    "camunda": "^8.11"
   },
   "groups": [
     {

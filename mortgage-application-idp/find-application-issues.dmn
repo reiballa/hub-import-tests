@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_find_application_issues" name="Find application issues" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Web Modeler" exporterVersion="2df0382" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_find_application_issues" name="Find application issues" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Web Modeler" exporterVersion="2df0382" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.11.0">
   <decision id="find-application-issues" name="Find application issues">
     <description>Turns failed cross-document checks into issues for the reviewer. Thresholds (60 days, 5%, 80%) live here and in Compare documents.</description>
     <decisionTable id="DecisionTable_find_application_issues" hitPolicy="COLLECT">

@@ -6,7 +6,12 @@ for data that doesn't add up. Clean applications go straight to underwriting. Ev
 a reviewer with the reasons listed.
 
 This example uses [Intelligent Document Processing (IDP)](https://docs.camunda.io/docs/next/components/hub/workspace/modeler/idp/)
-classification and unstructured extraction, and requires **Camunda 8.10+**.
+classification and unstructured extraction, and requires **Camunda 8.11+**.
+
+> [!IMPORTANT]
+> **Available on Camunda 8.11 and later.** The IDP templates in this Blueprint are built on version 3 of
+> the IDP classification and unstructured extraction templates, which first ship with Camunda 8.11.
+> They can't be loaded on 8.10 or earlier.
 
 ![The mortgage application document check process](docs/mortgage-application-document-check.png)
 
@@ -99,7 +104,7 @@ Use the same provider and model in all six tasks. The extraction prompts are tun
 This runs the full process locally. You need your own LLM provider and its credentials.
 
 1. [Install Camunda 8 Run](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/install-start/)
-   8.10+.
+   8.11+.
 2. Add your provider secrets to the
    [local secret store](https://docs.camunda.io/docs/self-managed/quickstart/developer-quickstart/c8run/configuration/#manage-local-secrets).
    For example, from the c8run directory:

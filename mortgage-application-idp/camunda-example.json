@@ -4,7 +4,7 @@
   "subtitle": "An IDP Blueprint: classification and extraction with human review",
   "description": "Upload a mortgage application package and let the process sort it, read it and check it. IDP classifies each document and extracts its data, rules check that the package is complete and consistent, and only applications with issues go to a reviewer.",
   "creator": "Camunda",
-  "camundaVersion": "8.10+",
+  "camundaVersion": "8.11+",
   "thumbnail": "docs/mortgage-application-document-check.png",
   "thumbnailAlt": "BPMN model: a multi-instance sub-process classifies each document, sends unsure ones to a person, and extracts data with one of five IDP tasks; then DMN checks for missing documents and issues route to underwriting, a reviewer, or a request for more documents.",
   "resources": [
