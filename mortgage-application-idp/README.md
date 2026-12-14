@@ -128,9 +128,7 @@ This runs the full process locally. You need your own LLM provider and its crede
 
 The [`test/`](./test/) folder has a [Camunda Process Test](https://docs.camunda.io/docs/apis-tools/testing/getting-started/)
 suite. It mocks the six IDP tasks with the expected values from `sample-documents/`, so it needs no
-LLM, no secrets and no cluster. The same cases are in the project as
-**Mortgage application document check tests**, so they show up in Hub's **Test cases** panel after
-import. It covers eight cases:
+LLM, no secrets and no cluster. It covers eight cases:
 
 | Test | Ends in |
 |---|---|

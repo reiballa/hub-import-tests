@@ -99,7 +99,6 @@ ones Hub imports:
 | `request-missing-documents.form` | Upload of missing documents |
 | `review-application.form` | Reviewer decision when checks find issues |
 | `README.md` | Setup and run instructions for the Blueprint |
-| `Mortgage application document check tests.json` | The 8 test cases for Hub's **Test cases** panel. A copy of the scenario file in `test/` |
 
 The folder also has:
 
